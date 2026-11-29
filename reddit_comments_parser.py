@@ -4,6 +4,7 @@ Reddit Comments Parser
 Fetches comments for existing posts and saves them as separate JSON files.
 """
 
+import os
 import json
 import time
 import requests
@@ -14,9 +15,9 @@ from datetime import datetime
 from pathlib import Path
 
 # Configuration (same as main scraper)
-CLIENT_ID = "equQMWfew9ak4nimpi2MBQ"
-CLIENT_SECRET = "bwTnFcHekESh01FoAGBZoXqJVhNaSg"
-USER_AGENT = "funnelboost-scraper/1.0"
+CLIENT_ID = os.environ["REDDIT_CLIENT_ID"]
+CLIENT_SECRET = os.environ["REDDIT_CLIENT_SECRET"]
+USER_AGENT = os.environ.get("REDDIT_USER_AGENT", "funnelboost-scraper/1.0")
 
 DATA_DIR = Path(__file__).parent / "data"
 

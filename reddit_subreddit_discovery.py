@@ -5,6 +5,7 @@ Search for subreddits by keywords, fetch their info and rules.
 Saves results as JSON for analysis.
 """
 
+import os
 import json
 import time
 import requests
@@ -13,9 +14,9 @@ from datetime import datetime
 from pathlib import Path
 
 # Configuration (same as main scraper)
-CLIENT_ID = "equQMWfew9ak4nimpi2MBQ"
-CLIENT_SECRET = "bwTnFcHekESh01FoAGBZoXqJVhNaSg"
-USER_AGENT = "funnelboost-scraper/1.0"
+CLIENT_ID = os.environ["REDDIT_CLIENT_ID"]
+CLIENT_SECRET = os.environ["REDDIT_CLIENT_SECRET"]
+USER_AGENT = os.environ.get("REDDIT_USER_AGENT", "funnelboost-scraper/1.0")
 
 # Keywords to discover subreddits where our target audience hangs out
 SEARCH_QUERIES = [

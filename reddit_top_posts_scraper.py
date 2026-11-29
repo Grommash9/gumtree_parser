@@ -12,6 +12,7 @@ Usage:
     python reddit_top_posts_scraper.py --subreddits FlippingUK Flipping SideHustle
 """
 
+import os
 import json
 import time
 import argparse
@@ -21,9 +22,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 # Configuration
-CLIENT_ID = "equQMWfew9ak4nimpi2MBQ"
-CLIENT_SECRET = "bwTnFcHekESh01FoAGBZoXqJVhNaSg"
-USER_AGENT = "funnelboost-scraper/1.0"
+CLIENT_ID = os.environ["REDDIT_CLIENT_ID"]
+CLIENT_SECRET = os.environ["REDDIT_CLIENT_SECRET"]
+USER_AGENT = os.environ.get("REDDIT_USER_AGENT", "funnelboost-scraper/1.0")
 
 DATA_DIR = Path(__file__).parent / "data"
 DISCOVERY_DIR = DATA_DIR / "_subreddits"

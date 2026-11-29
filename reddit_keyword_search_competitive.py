@@ -5,6 +5,7 @@ One-off script to find posts about reselling inventory/profit tracking tools,
 workflow pain points, and competitor apps in the buy-at-market → sell-online space.
 """
 
+import os
 import json
 import time
 import requests
@@ -13,9 +14,9 @@ from datetime import datetime
 from pathlib import Path
 
 # Configuration (same as main scraper)
-CLIENT_ID = "equQMWfew9ak4nimpi2MBQ"
-CLIENT_SECRET = "bwTnFcHekESh01FoAGBZoXqJVhNaSg"
-USER_AGENT = "funnelboost-scraper/1.0"
+CLIENT_ID = os.environ["REDDIT_CLIENT_ID"]
+CLIENT_SECRET = os.environ["REDDIT_CLIENT_SECRET"]
+USER_AGENT = os.environ.get("REDDIT_USER_AGENT", "funnelboost-scraper/1.0")
 
 # Target subreddits for reselling/flipping communities
 SUBREDDITS = [
